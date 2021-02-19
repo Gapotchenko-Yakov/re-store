@@ -2,14 +2,14 @@ import React from 'react';
 import ErrorIndicator from '../error-indicator';
 
 
-class ErrorBoundry extends React.Component {
+export default class ErrorBoundry extends React.Component {
 
     state = {
         error: false
     };
 
     componentDidCatch(){
-        setState({
+        this.setState({
             hasError: true
         });
     };

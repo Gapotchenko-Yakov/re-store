@@ -22,5 +22,5 @@ const withBookstoreService = () => (Wrapped) => {
 
 export default withBookstoreService;
 
-withBookstoreService(Comp)(props1)
+//withBookstoreService()(props);
 
