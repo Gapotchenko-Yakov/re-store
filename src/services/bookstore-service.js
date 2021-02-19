@@ -10,10 +10,6 @@ export default class BookstoreService {
                 title: 'Release It!',
                 author: 'Michael T. Nygard'
             }
-
-
-
-
         ];
     }
 
