@@ -1,29 +1,21 @@
-import React from 'react';
+import React, { Component } from 'react';
 import ErrorIndicator from '../error-indicator';
 
+export default class ErrorBoundry extends Component {
 
-export default class ErrorBoundry extends React.Component {
+  state = {
+    hasError: false
+  };
 
-    state = {
-        error: false
-    };
+  componentDidCatch() {
+    this.setState({ hasError: true });
+  }
 
-    componentDidCatch(){
-        this.setState({
-            hasError: true
-        });
-    };
-
-
-    render(){
-        const {hasError} = this.state;
-        
-        const content = hasError? <ErrorIndicator /> : this.props.children;
-        return content;
-
+  render() {
+    if (this.state.hasError) {
+      return <ErrorIndicator />;
     }
 
-
-
-
+    return this.props.children;
+  }
 }
